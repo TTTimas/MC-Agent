@@ -1,0 +1,70 @@
+<h2>MC-Agent：MVP 服务边界选择</h2>
+<p class="subtitle">比较 Minecraft 接入、Agent 编排与观测界面的拆分方式。点击你倾向的方案；推荐 A。</p>
+
+<div class="cards">
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:18px;display:grid;gap:10px;background:#f4f1e9">
+      <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap">
+        <span style="padding:9px 12px;border:1px solid #262626;background:white">Minecraft / Paper</span>
+        <b>↔</b>
+        <span style="padding:9px 12px;border:2px solid #315d43;background:#e8f1e9">Node Mineflayer Gateway</span>
+        <b>↔</b>
+        <span style="padding:9px 12px;border:2px solid #315d43;background:#e8f1e9">Python Agent Core</span>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap">
+        <span style="padding:8px;border:1px solid #777;background:white">Web Console</span>
+        <span style="padding:8px;border:1px solid #777;background:white">PostgreSQL / Redis / Qdrant</span>
+        <span style="padding:8px;border:1px solid #777;background:white">LLM Provider</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A · 双运行时模块化单体（推荐）</h3>
+      <p>Node 专注 Minecraft 协议与动作，Python 专注 LangGraph、模型与业务 API；以版本化 WebSocket/HTTP 契约连接。边界清楚，适合 5–6 人并行，又不引入过早的消息基础设施。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:18px;display:grid;gap:10px;background:#f4f1e9">
+      <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap">
+        <span style="padding:9px 12px;border:1px solid #262626;background:white">Minecraft / Paper</span>
+        <b>↔</b>
+        <span style="padding:9px 12px;border:2px solid #725c28;background:#fff4d4">Node Unified Service</span>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap">
+        <span style="padding:8px;border:1px solid #777;background:white">JS Agent Graph</span>
+        <span style="padding:8px;border:1px solid #777;background:white">Web Console</span>
+        <span style="padding:8px;border:1px solid #777;background:white">Data Stores</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B · 全 Node 单体</h3>
+      <p>单语言、部署最省事，Phase 1 很快；但偏离原定 Python/LangGraph 生态，RAG、实验工具与 AI 工程人才复用较弱，后续可能再次拆分。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:18px;display:grid;gap:10px;background:#f4f1e9">
+      <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap">
+        <span style="padding:8px;border:1px solid #262626;background:white">Gateway</span>
+        <b>→</b><span style="padding:8px;border:2px solid #6d3f3f;background:#f7e5e5">Event Bus</span><b>→</b>
+        <span style="padding:8px;border:1px solid #262626;background:white">Planner</span>
+        <span style="padding:8px;border:1px solid #262626;background:white">Executor</span>
+        <span style="padding:8px;border:1px solid #262626;background:white">Memory</span>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap">
+        <span style="padding:8px;border:1px solid #777;background:white">Console</span>
+        <span style="padding:8px;border:1px solid #777;background:white">Observability</span>
+        <span style="padding:8px;border:1px solid #777;background:white">Data Stores</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C · 事件驱动微服务</h3>
+      <p>扩展与多 Agent 隔离最强，但 MVP 就要承担消息幂等、分布式追踪、事件演进与运维成本；更适合作为 Phase 5 达到容量门槛后的演进方向。</p>
+    </div>
+  </div>
+</div>
+
+<div class="pros-cons">
+  <div class="pros"><h4>推荐 A 的理由</h4><ul><li>保留 Mineflayer 与 Python AI 生态的优势</li><li>契约可独立测试，团队可并行开发</li><li>单机 Docker Compose 即可完成内测部署</li></ul></div>
+  <div class="cons"><h4>需要接受</h4><ul><li>维护 Node 与 Python 两套运行时</li><li>必须严格定义命令、事件与错误协议</li></ul></div>
+</div>
