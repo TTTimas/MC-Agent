@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "scenario_id": "m0-fixed-world",
+  "scenario_version": "1.0.0",
+  "minecraft": {
+    "version": "1.21.4",
+    "paper_build": 227,
+    "world_name": "world",
+    "seed": 8675309,
+    "dimension": "minecraft:overworld"
+  },
+  "allowlisted_players": [
+    {
+      "name": "MC_Agent",
+      "offline_uuid": "3a434773-d100-3b2c-8293-36bbd6d86b2f",
+      "role": "agent"
+    },
+    {
+      "name": "MC_Tester",
+      "offline_uuid": "e2990175-33e5-38c1-ac87-6c8c127fbcd5",
+      "role": "tester"
+    }
+  ],
+  "platform": {
+    "min": {
+      "x": 0,
+      "y": 80,
+      "z": 0
+    },
+    "max": {
+      "x": 12,
+      "y": 80,
+      "z": 5
+    },
+    "block": "minecraft:stone"
+  },
+  "spawn": {
+    "x": 1.5,
+    "y": 81,
+    "z": 2.5
+  },
+  "path_target": {
+    "x": 5,
+    "y": 81,
+    "z": 2,
+    "tolerance": 1
+  },
+  "log_probe": {
+    "position": {
+      "x": 8,
+      "y": 81,
+      "z": 2
+    },
+    "block": "minecraft:oak_log",
+    "tag": "minecraft:logs"
+  },
+  "tag_marker": {
+    "position": {
+      "x": 8,
+      "y": 82,
+      "z": 2
+    },
+    "block": "minecraft:emerald_block"
+  },
+  "semantic_state": {
+    "algorithm": "sha256",
+    "expected_hash": "f3d63d655a1edf69f4aa0df40f37318d87b51007f6e1fb4c0da10d7ec29c1b73",
+    "probes": [
+      {
+        "role": "platform_min",
+        "position": {
+          "x": 0,
+          "y": 80,
+          "z": 0
+        },
+        "expected_block": "minecraft:stone"
+      },
+      {
+        "role": "spawn_support",
+        "position": {
+          "x": 1,
+          "y": 80,
+          "z": 2
+        },
+        "expected_block": "minecraft:stone"
+      },
+      {
+        "role": "path_support",
+        "position": {
+          "x": 5,
+          "y": 80,
+          "z": 2
+        },
+        "expected_block": "minecraft:stone"
+      },
+      {
+        "role": "platform_max",
+        "position": {
+          "x": 12,
+          "y": 80,
+          "z": 5
+        },
+        "expected_block": "minecraft:stone"
+      },
+      {
+        "role": "log_probe",
+        "position": {
+          "x": 8,
+          "y": 81,
+          "z": 2
+        },
+        "expected_block": "minecraft:oak_log"
+      },
+      {
+        "role": "tag_marker",
+        "position": {
+          "x": 8,
+          "y": 82,
+          "z": 2
+        },
+        "expected_block": "minecraft:emerald_block"
+      }
+    ]
+  }
+}

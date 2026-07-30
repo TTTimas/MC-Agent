@@ -1,0 +1,44 @@
+{
+  "schema_examples": [
+    {
+      "file": "command-extra-property.json",
+      "schema": "command-envelope",
+      "reason": "additionalProperties"
+    },
+    {
+      "file": "command-invalid-uuidv7.json",
+      "schema": "command-envelope",
+      "reason": "UUIDv7"
+    },
+    {
+      "file": "command-non-utc.json",
+      "schema": "command-envelope",
+      "reason": "UTC Z timestamp"
+    },
+    {
+      "file": "command-unknown-tool.json",
+      "schema": "command-envelope",
+      "reason": "tool whitelist"
+    },
+    {
+      "file": "task-invalid-status.json",
+      "schema": "task",
+      "reason": "task status enum"
+    },
+    {
+      "file": "task-progress-overflow.json",
+      "schema": "task",
+      "reason": "progress maximum"
+    }
+  ],
+  "query_examples": [
+    {
+      "file": "task-list-limit-overflow.json",
+      "openapi": "agent-core.openapi.json",
+      "path": "/api/v1/tasks",
+      "method": "get",
+      "parameter": "limit",
+      "reason": "limit maximum"
+    }
+  ]
+}

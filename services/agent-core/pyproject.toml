@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mc-agent-core"
+version = "0.0.0"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "fastapi==0.139.2",
+  "jsonschema==4.25.1",
+  "langgraph==1.2.9",
+  "psycopg==3.3.4",
+  "psycopg-binary==3.3.4",
+  "rfc3339-validator==0.1.4",
+  "uvicorn==0.35.0",
+]
+
+[tool.unittest]
+start-directory = "tests"
+
+[tool.mc-agent-lock]
+generator = "uv==0.11.32"
+command = "uv pip compile services/agent-core/pyproject.toml --universal --python-version 3.11 --generate-hashes --output-file services/agent-core/requirements.lock --index-url https://pypi.org/simple"

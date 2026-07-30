@@ -1,0 +1,38 @@
+{
+  "name": "mc-agent",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "npm@10.9.0",
+  "engines": {
+    "node": ">=22.12.0 <23"
+  },
+  "workspaces": [
+    "services/gateway",
+    "apps/console",
+    "packages/*"
+  ],
+  "scripts": {
+    "clean": "node scripts/clean-node.mjs",
+    "typecheck": "npm run typecheck --workspace=@mc-agent/gateway && npm run typecheck --workspace=@mc-agent/console",
+    "build:workspaces": "npm run build --workspace=@mc-agent/contracts && npm run build --workspace=@mc-agent/gateway && npm run build:test --workspace=@mc-agent/console && npm run build --workspace=@mc-agent/console",
+    "build": "npm run clean && npm run build:workspaces",
+    "test:contracts": "npm run test --workspace=@mc-agent/contracts",
+    "test:node:built": "node --test tests/engineering/baseline.test.mjs tests/engineering/compose-baseline.test.mjs tests/engineering/fixed-world.test.mjs services/gateway/test/chat-log.test.mjs services/gateway/test/health.test.mjs services/gateway/test/reconnect.test.mjs services/gateway/test/fixed-world.test.mjs apps/console/test/app.test.mjs",
+    "test:node": "npm run clean && npm run build:workspaces && npm run test:node:built",
+    "test:compose:e2e": "node --test tests/e2e/compose-health.e2e.mjs",
+    "test:world:e2e": "node --test tests/e2e/fixed-world.e2e.mjs",
+    "world:reset": "node scripts/reset-fixed-world.mjs",
+    "compose": "node scripts/compose.mjs",
+    "test:python": "python scripts/check-python-lock.py && python -m compileall -q services/agent-core/src && python -m unittest discover -s services/agent-core/tests -p test_*.py",
+    "test": "npm run test:contracts && npm run test:node && npm run test:python",
+    "check": "npm run check:structure && npm run check:secrets && npm run check:docs && npm run check:container && npm run check:ci && npm run audit:dependencies && npm run check --workspace=@mc-agent/contracts && npm run clean && npm run typecheck && npm run build:workspaces && npm run test:node:built && npm run test:python",
+    "check:structure": "node scripts/check-structure.mjs",
+    "check:secrets": "node scripts/check-secrets-self-test.mjs && node scripts/check-secrets.mjs",
+    "check:docs": "node scripts/check-docs.mjs",
+    "check:container": "node scripts/check-container-baseline.mjs",
+    "check:ci": "node scripts/check-ci.mjs",
+    "audit:dependencies": "node scripts/check-npm-audit.mjs",
+    "check:node": "npm run typecheck && npm run clean && npm run build:workspaces && npm run test:node:built",
+    "check:python": "npm run test:python"
+  }
+}

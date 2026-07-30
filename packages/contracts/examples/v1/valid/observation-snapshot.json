@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "agent_id": "01900000-0000-7000-8000-000000000004",
+  "session_id": "01900000-0000-7000-8000-000000000006",
+  "observed_at": "2026-07-12T08:00:00Z",
+  "world": {
+    "server_id": "dev-1",
+    "dimension": "minecraft:overworld",
+    "time": 6000,
+    "weather": "clear"
+  },
+  "pose": {
+    "x": 120.5,
+    "y": 64,
+    "z": 300.5,
+    "yaw": 0,
+    "pitch": 0
+  },
+  "vitals": {
+    "health": 20,
+    "food": 20,
+    "oxygen": 20
+  },
+  "inventory": [
+    {
+      "slot": 0,
+      "item_id": "minecraft:oak_log",
+      "count": 3
+    }
+  ],
+  "nearby": {
+    "players": [],
+    "entities": [],
+    "block_summary": {},
+    "truncated": false
+  },
+  "active_action": null
+}

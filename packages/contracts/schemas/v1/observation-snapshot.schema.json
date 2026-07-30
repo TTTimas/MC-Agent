@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mc-agent.local/schemas/v1/observation-snapshot.schema.json",
+  "title": "ObservationSnapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "agent_id",
+    "session_id",
+    "observed_at",
+    "world",
+    "pose",
+    "vitals",
+    "inventory",
+    "nearby",
+    "active_action"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/SchemaVersion"
+    },
+    "agent_id": {
+      "$ref": "common.schema.json#/$defs/UUIDv7"
+    },
+    "session_id": {
+      "$ref": "common.schema.json#/$defs/UUIDv7"
+    },
+    "observed_at": {
+      "$ref": "common.schema.json#/$defs/UtcTimestamp"
+    },
+    "world": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["server_id", "dimension", "time", "weather"],
+      "properties": {
+        "server_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dimension": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time": {
+          "type": "number"
+        },
+        "weather": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "pose": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z", "yaw", "pitch"],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "yaw": {
+          "type": "number"
+        },
+        "pitch": {
+          "type": "number"
+        }
+      }
+    },
+    "vitals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["health", "food", "oxygen"],
+      "properties": {
+        "health": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "food": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "oxygen": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        }
+      }
+    },
+    "inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slot", "item_id", "count"],
+        "properties": {
+          "slot": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "item_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      }
+    },
+    "nearby": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["players", "entities", "block_summary", "truncated"],
+      "properties": {
+        "players": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name"],
+            "properties": {
+              "id": {
+                "$ref": "common.schema.json#/$defs/UUIDv7"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "type"],
+            "properties": {
+              "id": {
+                "$ref": "common.schema.json#/$defs/UUIDv7"
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "block_summary": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      }
+    },
+    "active_action": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tool_name", "started_at"],
+          "properties": {
+            "tool_name": {
+              "$ref": "common.schema.json#/$defs/ToolName"
+            },
+            "started_at": {
+              "$ref": "common.schema.json#/$defs/UtcTimestamp"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

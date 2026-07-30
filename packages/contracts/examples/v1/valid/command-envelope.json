@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "command_id": "01900000-0000-7000-8000-000000000001",
+  "correlation_id": "01900000-0000-7000-8000-000000000002",
+  "task_id": "01900000-0000-7000-8000-000000000003",
+  "agent_id": "01900000-0000-7000-8000-000000000004",
+  "type": "dig_block",
+  "parameters": {
+    "position": {
+      "x": 120,
+      "y": 64,
+      "z": 300
+    },
+    "expected_block_tag": "minecraft:logs"
+  },
+  "timeout_ms": 15000,
+  "issued_at": "2026-07-12T08:00:00Z",
+  "expires_at": "2026-07-12T08:00:15Z"
+}

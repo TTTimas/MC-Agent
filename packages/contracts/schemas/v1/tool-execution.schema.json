@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mc-agent.local/schemas/v1/tool-execution.schema.json",
+  "title": "ToolExecution",
+  "$defs": {
+    "ToolExecutionStatus": {
+      "type": "string",
+      "enum": ["REQUESTED", "RUNNING", "SUCCEEDED", "FAILED", "CANCELLED"]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "taskStepId", "toolName", "status"],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/UUIDv7"
+    },
+    "taskStepId": {
+      "$ref": "common.schema.json#/$defs/UUIDv7"
+    },
+    "commandId": {
+      "$ref": "common.schema.json#/$defs/UUIDv7"
+    },
+    "toolName": {
+      "$ref": "common.schema.json#/$defs/ToolName"
+    },
+    "status": {
+      "$ref": "#/$defs/ToolExecutionStatus"
+    },
+    "latencyMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "errorCode": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

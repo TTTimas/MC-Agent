@@ -9,6 +9,9 @@
 | [需求规格说明书](requirements/mc-agent-srs.md) | 定义范围、功能、界面、性能、安全和验收标准 | 产品、研发、测试、项目负责人 |
 | [系统设计文档](design/mc-agent-system-design.md) | 定义架构、接口、数据模型、部署、错误处理和演进路径 | 架构师、研发、测试、运维 |
 | [开发计划](plans/mc-agent-development-plan.md) | 定义 16 周路线、任务分工、资源、依赖、风险和里程碑门禁 | 项目负责人、全体研发、测试、运维 |
+| [M0 Compose 运维基线](operations/compose-baseline.md) | 定义受限网络、镜像锁定、启动与停止流程 | 研发、测试、运维 |
+| [M0 固定测试世界](operations/fixed-world.md) | 定义固定坐标、语义哈希、真实 E2E 与安全重置流程 | Minecraft 工程师、测试、运维 |
+| [M0 安全与密钥基线](operations/security-baseline.md) | 定义运行时 Secret、扫描、网络允许名单、轮换和应急处置 | 研发、测试、运维 |
 
 ## 已批准决策
 

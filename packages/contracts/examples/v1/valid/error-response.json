@@ -1,0 +1,11 @@
+{
+  "error": {
+    "code": "POLICY_DENIED",
+    "message": "Requested action is not allowed for this task.",
+    "retryable": false,
+    "correlation_id": "01900000-0000-7000-8000-000000000002",
+    "details": {
+      "rule": "mvp.allowed_tools"
+    }
+  }
+}

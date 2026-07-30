@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mc-agent.local/schemas/v1/event-envelope.schema.json",
+  "title": "EventEnvelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "correlation_id",
+    "agent_id",
+    "session_id",
+    "type",
+    "occurred_at",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/SchemaVersion"
+    },
+    "event_id": {
+      "$ref": "common.schema.json#/$defs/UUIDv7"
+    },
+    "correlation_id": {
+      "$ref": "common.schema.json#/$defs/UUIDv7"
+    },
+    "task_id": {
+      "$ref": "common.schema.json#/$defs/UUIDv7"
+    },
+    "command_id": {
+      "$ref": "common.schema.json#/$defs/UUIDv7"
+    },
+    "agent_id": {
+      "$ref": "common.schema.json#/$defs/UUIDv7"
+    },
+    "session_id": {
+      "$ref": "common.schema.json#/$defs/UUIDv7"
+    },
+    "type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "occurred_at": {
+      "$ref": "common.schema.json#/$defs/UtcTimestamp"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

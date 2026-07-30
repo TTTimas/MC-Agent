@@ -1,0 +1,211 @@
+name: mc-agent-m0
+
+services:
+  paper:
+    build:
+      context: ../..
+      dockerfile: infra/paper/Dockerfile
+    restart: unless-stopped
+    read_only: true
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      JAVA_OPTS: -Xms1G -Xmx2G
+    volumes:
+      - paper_data:/data
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    networks:
+      - game
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 3 bash -c '</dev/tcp/127.0.0.1/25565'"]
+      interval: 5s
+      timeout: 4s
+      retries: 60
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          cpus: "4"
+          memory: 3G
+
+  paper-ingress:
+    build:
+      context: ../..
+      dockerfile: infra/paper/Dockerfile
+    restart: unless-stopped
+    read_only: true
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    entrypoint: ["socat", "TCP-LISTEN:25565,fork,reuseaddr", "TCP:paper:25565"]
+    depends_on:
+      paper:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${PAPER_PORT:-25565}:25565"
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    networks:
+      - game
+      - ingress
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 3 bash -c '</dev/tcp/127.0.0.1/25565'"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 128M
+
+  gateway:
+    build:
+      context: ../..
+      dockerfile: services/gateway/Dockerfile
+    restart: unless-stopped
+    read_only: true
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PORT: "3000"
+      MINECRAFT_HOST: paper
+      MINECRAFT_PORT: "25565"
+      MINECRAFT_USERNAME: MC_Agent
+      MINECRAFT_VERSION: 1.21.4
+    depends_on:
+      paper:
+        condition: service_healthy
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    networks:
+      - game
+      - control
+    healthcheck:
+      test: ["CMD", "node", "-e", "const r=await fetch('http://127.0.0.1:3000/readyz');if(!r.ok)process.exit(1)"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 768M
+
+  agent-core:
+    build:
+      context: ../..
+      dockerfile: services/agent-core/Dockerfile
+    restart: unless-stopped
+    # Docker Desktop's local Compose secret provider cannot stage an
+    # environment-backed secret into a read-only service. This service has no
+    # persistent volumes and retains the cap/security bounds below.
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      GATEWAY_HOST: gateway
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: mc_agent
+      POSTGRES_USER: mc_agent
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      REDIS_HOST: redis
+    secrets:
+      - postgres_password
+    depends_on:
+      paper:
+        condition: service_healthy
+      gateway:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    networks:
+      - control
+      - data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:8000/readyz').status == 200"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 1G
+
+  postgres:
+    image: postgres:17.5-alpine3.22@sha256:6567bca8d7bc8c82c5922425a0baee57be8402df92bae5eacad5f01ae9544daa
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mc_agent
+      POSTGRES_USER: mc_agent
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mc_agent -d mc_agent"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 768M
+
+  redis:
+    image: redis:7.4.5-alpine3.21@sha256:bb186d083732f669da90be8b0f975a37812b15e913465bb14d845db72a4e3e08
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    networks:
+      - data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 384M
+
+networks:
+  game:
+    internal: true
+  control:
+    internal: true
+  data:
+    internal: true
+  ingress:
+    driver: bridge
+
+volumes:
+  paper_data:
+  postgres_data:
+  redis_data:
+
+secrets:
+  postgres_password:
+    environment: POSTGRES_PASSWORD
