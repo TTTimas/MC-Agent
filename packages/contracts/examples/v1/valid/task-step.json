@@ -1,0 +1,9 @@
+{
+  "id": "01900000-0000-7000-8000-000000000008",
+  "taskId": "01900000-0000-7000-8000-000000000003",
+  "sequence": 1,
+  "kind": "DIG",
+  "description": "Dig the selected oak log",
+  "status": "RUNNING",
+  "attempt": 1
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mc-agent.local/schemas/v1/common.schema.json",
+  "title": "Common contract definitions",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "SchemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "UUIDv7": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "UtcTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "ToolName": {
+      "type": "string",
+      "enum": [
+        "observe_world",
+        "move_to_player",
+        "find_blocks",
+        "move_to",
+        "dig_block",
+        "report"
+      ]
+    }
+  }
+}

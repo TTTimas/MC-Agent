@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mc-agent.local/schemas/v1/command-envelope.schema.json",
+  "title": "CommandEnvelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "command_id",
+    "correlation_id",
+    "task_id",
+    "agent_id",
+    "type",
+    "parameters",
+    "timeout_ms",
+    "issued_at",
+    "expires_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/SchemaVersion"
+    },
+    "command_id": {
+      "$ref": "common.schema.json#/$defs/UUIDv7"
+    },
+    "correlation_id": {
+      "$ref": "common.schema.json#/$defs/UUIDv7"
+    },
+    "task_id": {
+      "$ref": "common.schema.json#/$defs/UUIDv7"
+    },
+    "agent_id": {
+      "$ref": "common.schema.json#/$defs/UUIDv7"
+    },
+    "type": {
+      "$ref": "common.schema.json#/$defs/ToolName"
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "timeout_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "issued_at": {
+      "$ref": "common.schema.json#/$defs/UtcTimestamp"
+    },
+    "expires_at": {
+      "$ref": "common.schema.json#/$defs/UtcTimestamp"
+    }
+  }
+}

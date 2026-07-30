@@ -1,0 +1,16 @@
+{
+  "id": "01900000-0000-7000-8000-000000000003",
+  "playerId": "01900000-0000-7000-8000-000000000007",
+  "agentId": "01900000-0000-7000-8000-000000000004",
+  "goal": "Collect one oak log",
+  "normalizedGoal": {},
+  "status": "RUNNING",
+  "progress": 101,
+  "budget": {
+    "deadline": "2026-07-12T08:05:00Z",
+    "maxPlanningLoops": 3,
+    "maxToolCalls": 10
+  },
+  "createdAt": "2026-07-12T08:00:00Z",
+  "version": 2
+}

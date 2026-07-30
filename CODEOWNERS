@@ -1,0 +1,12 @@
+# 此文件刻意使用角色占位符，不代表真实 GitHub/GitLab 账号。
+# 合并前，仓库管理员必须在托管平台将这些角色映射为真实团队或账号。
+# 托管平台映射完成前，CODEOWNERS 仅作为评审责任说明，不能替代平台保护规则。
+
+* @role-tech-lead
+/services/gateway/ @role-minecraft
+/services/agent-core/ @role-agent-core
+/apps/console/ @role-frontend
+/packages/contracts/ @role-tech-lead @role-qa
+/infra/ @role-platform @role-minecraft
+/tests/ @role-qa
+/docs/ @role-tech-lead

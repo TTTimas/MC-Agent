@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mc-agent.local/schemas/v1/task.schema.json",
+  "title": "Task",
+  "$defs": {
+    "TaskStatus": {
+      "type": "string",
+      "enum": [
+        "RECEIVED",
+        "PLANNING",
+        "RUNNING",
+        "SUCCEEDED",
+        "FAILED",
+        "CANCELLED"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "playerId",
+    "agentId",
+    "goal",
+    "normalizedGoal",
+    "status",
+    "progress",
+    "budget",
+    "createdAt",
+    "version"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/UUIDv7"
+    },
+    "playerId": {
+      "$ref": "common.schema.json#/$defs/UUIDv7"
+    },
+    "agentId": {
+      "$ref": "common.schema.json#/$defs/UUIDv7"
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "normalizedGoal": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "status": {
+      "$ref": "#/$defs/TaskStatus"
+    },
+    "progress": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deadline", "maxPlanningLoops", "maxToolCalls"],
+      "properties": {
+        "deadline": {
+          "$ref": "common.schema.json#/$defs/UtcTimestamp"
+        },
+        "maxPlanningLoops": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "maxToolCalls": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "failureCode": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "$ref": "common.schema.json#/$defs/UtcTimestamp"
+    },
+    "startedAt": {
+      "$ref": "common.schema.json#/$defs/UtcTimestamp"
+    },
+    "completedAt": {
+      "$ref": "common.schema.json#/$defs/UtcTimestamp"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    }
+  }
+}

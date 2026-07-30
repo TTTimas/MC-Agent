@@ -1,0 +1,252 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MC Agent Gateway Internal API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://gateway:3000"
+    }
+  ],
+  "security": [
+    {
+      "ServiceBearer": []
+    }
+  ],
+  "paths": {
+    "/healthz": {
+      "get": {
+        "operationId": "gatewayHealth",
+        "summary": "Process liveness",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Gateway process is alive",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthStatus"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/readyz": {
+      "get": {
+        "operationId": "gatewayReadiness",
+        "summary": "Bot and executor readiness",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Gateway is ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthStatus"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/internal/v1/commands": {
+      "post": {
+        "operationId": "submitCommand",
+        "summary": "Submit an idempotent command",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../schemas/v1/command-envelope.schema.json"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Previously completed command result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1/event-envelope.schema.json"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Command accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1/event-envelope.schema.json"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/internal/v1/commands/{command_id}/cancel": {
+      "post": {
+        "operationId": "cancelCommand",
+        "summary": "Cancel an active command",
+        "parameters": [
+          {
+            "name": "command_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "../schemas/v1/common.schema.json#/$defs/UUIDv7"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Cancellation accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1/event-envelope.schema.json"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/internal/v1/agents/{agent_id}/snapshot": {
+      "get": {
+        "operationId": "getAgentSnapshot",
+        "summary": "Read the latest full observation snapshot",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "../schemas/v1/common.schema.json#/$defs/UUIDv7"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Latest full snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1/observation-snapshot.schema.json"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/internal/v1/events": {
+      "get": {
+        "operationId": "upgradeGatewayEventsWebSocket",
+        "summary": "Upgrade to the Gateway event WebSocket",
+        "description": "This operation only describes the HTTP Upgrade handshake. After the 101 response, messages are asynchronous EventEnvelope values and are not HTTP response bodies.",
+        "parameters": [
+          {
+            "name": "after_event_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "../schemas/v1/common.schema.json#/$defs/UUIDv7"
+            }
+          }
+        ],
+        "responses": {
+          "101": {
+            "description": "Switching Protocols; no HTTP response body"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-websocket-messages": {
+          "serverToClient": {
+            "$ref": "../schemas/v1/event-envelope.schema.json"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ServiceBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "service-token",
+        "description": "Compose-internal service bearer token"
+      }
+    },
+    "schemas": {
+      "HealthStatus": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status"],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["ok", "not_ready"]
+          }
+        }
+      },
+      "ErrorResponse": {
+        "$ref": "../schemas/v1/error-response.schema.json"
+      }
+    },
+    "responses": {
+      "Error": {
+        "description": "Structured error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../schemas/v1/error-response.schema.json"
+            }
+          }
+        }
+      }
+    }
+  }
+}
